@@ -1,0 +1,43 @@
+name: Build and Upload Artifacts
+
+on:
+  push:
+    branches: [ "*" ]
+  pull_request:
+    branches: [ "*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@main
+
+      - name: Set up Java 25
+        uses: actions/setup-java@main
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@main
+
+      - name: Build and collect JARs
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build --no-daemon
+
+          mkdir -p dist/bukkit dist/fabric
+          find bukkit/build/libs -maxdepth 1 -name "*.jar" -exec cp {} dist/bukkit/ \;
+          find fabric/build/libs -maxdepth 1 -name "*.jar" -exec cp {} dist/fabric/ \;
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@main
+        with:
+          name: hoeng_MRTS
+          path: dist/
+          if-no-files-found: error
