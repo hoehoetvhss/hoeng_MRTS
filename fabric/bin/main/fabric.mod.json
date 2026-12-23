@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "hoeng_mrts",
+  "version": "${version}",
+  "name": "hoeng_MRTS",
+  "description": "Real-time sunrise, sunset, and solar time synchronization based on latitude and longitude.",
+  "authors": [
+    "hoeng"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.hoeng.mrts.fabric.HoengMrtsFabricMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loaderVersion}",
+    "minecraft": "~${minecraftVersion}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

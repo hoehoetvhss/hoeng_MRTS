@@ -1,0 +1,14 @@
+enabled: true
+update-interval-ticks: 20
+sync-moon-phase: true
+prevent-sleep-skip: true
+timezone: "Asia/Seoul"
+
+default-location:
+  latitude: 37.5663
+  longitude: 126.9779
+  elevation: 0.0
+
+worlds:
+  world:
+    enabled: true

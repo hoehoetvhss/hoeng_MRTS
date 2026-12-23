@@ -1,0 +1,16 @@
+name: hoeng_MRTS
+version: '${version}'
+main: com.hoeng.mrts.bukkit.HoengMrtsBukkitPlugin
+api-version: '${minecraftVersion}'
+description: Real-time sunrise, sunset, and solar time synchronization based on latitude and longitude.
+commands:
+  mrts:
+    description: Manage hoeng_MRTS real-time sun synchronization.
+    usage: /mrts <status|set|reload|toggle>
+    aliases:
+      - hoengmrts
+    permission: mrts.admin
+permissions:
+  mrts.admin:
+    description: Allows managing hoeng_MRTS settings and commands.
+    default: op
